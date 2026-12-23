@@ -82,7 +82,6 @@ figcaption { font-size: 15px; color: var(--soft); }
 .tiles b { position: absolute; background-image: url(img/rig-builder.jpg); }
 .maps { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 20px 24px; background: #f6effb; color: #2a1433; font-weight: 600; }
 .maps img { width: 100%; height: clamp(260px, 30vw, 400px); object-fit: contain; mix-blend-mode: multiply; }
-.scan p { position: relative; }
 
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 28px 64px; align-items: end; }
 .nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
@@ -291,6 +290,17 @@ h1 { font-size: clamp(38px, 5vw, 72px); } h2 { font-size: clamp(33px, 4.4vw, 64p
 .keys .down { transform: translateY(2px); background: var(--c); color: #120a22; }
 .board > p { margin-top: 14px; color: #e0cfe5; font-size: 16px; text-align: center; }
 
+/* HavaMana maps, drawn by maps.js */
+.maps p { position: relative; }
+.maps canvas { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: multiply; }
+.maps.live img { visibility: hidden; }
+.maps > div { display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; }
+.maps figcaption { grid-column: 1 / -1; color: inherit; display: flex; flex-wrap: wrap; gap: 6px; }
+.maps figcaption[hidden] { display: none; }
+.maps button { min-height: 40px; padding: 0 10px; border: 1px solid #2a143355; border-radius: 8px; background: none; color: inherit; font: 500 14px var(--mono); letter-spacing: -.03em; cursor: pointer; }
+.maps button:hover { background: #2a143314; }
+.maps button[aria-pressed="true"] { background: #0c3833; border-color: #0c3833; color: #fff; }
+
 /* Opening animation */
 html.intro::before { content: ""; position: fixed; inset: 0; z-index: 99; background: var(--bg); animation: uncover 0s 5s forwards; }
 html.playing::before { display: none; }
@@ -314,10 +324,6 @@ html.intro .up > span, html.intro .late { animation-play-state: paused !importan
   .js [data-a=power] img { clip-path: inset(49.6% 0); filter: brightness(3); transition: clip-path .7s .15s cubic-bezier(.7, 0, .2, 1), filter 1s .3s; }
   .js [data-a=power].in img { clip-path: inset(0); filter: none; }
   .js .glow.in { animation: zones 9s 1s infinite; }
-  .js .scan img { clip-path: inset(0 100% 0 0); transition: clip-path 2.2s .3s linear; }
-  .js .in .scan img { clip-path: inset(0); }
-  .js .scan p::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 3px; background: #d6246e; opacity: 0; }
-  .js .in .scan p::after { animation: sweep 2.2s .3s linear; }
   .js .tiles.ready img { opacity: 0; }
   .js .cells i { transform: scale(0); transition: transform .4s calc(var(--i) * 40ms) cubic-bezier(.3, 1.5, .5, 1); }
   .js .in .cells i { transform: none; }
@@ -339,7 +345,6 @@ html.intro .up > span, html.intro .late { animation-play-state: paused !importan
 @keyframes blink { 50% { opacity: 0; } }
 @keyframes rise { from { transform: translateY(110%); } }
 @keyframes appear { from { opacity: 0; transform: translateY(18px); } }
-@keyframes sweep { 0% { left: 0; opacity: 1; } 95% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
 @keyframes zones {
   0%, 100% { border-color: #3b2748; box-shadow: 0 0 0 0 transparent; }
   20% { border-color: #22d3ee; box-shadow: 0 0 44px -8px #22d3ee; } 40% { border-color: #6088ff; box-shadow: 0 0 44px -8px #6088ff; }

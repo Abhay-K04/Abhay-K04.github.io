@@ -100,7 +100,8 @@
       <ul class="pts"><li>Built the ConvLSTM model behind the forecasts</li><li>Wrote the API that delivers them</li><li>Made the pages where you compare, simulate and ask “what if?”</li></ul>
       <p class="links"><a href="https://github.com/aaronparayil/havamana-digitaltwin">Source code</a></p>
     </div>
-    <figure class="vis maps" data-a="scan"><div><span>What fell</span><img src="img/havamana-actual.png" width="416" height="636" alt="Observed rainfall across Karnataka, heaviest on the coast"></div><div class="scan"><span>What we predicted</span><p><img src="img/havamana-predicted.png" width="416" height="636" alt="Predicted rainfall with a similar coastal pattern"></p></div></figure>
+    <figure class="vis maps" id="maps"><div><span>What fell</span><p><img src="img/havamana-actual.png" width="416" height="636" alt="Observed rainfall across Karnataka, heaviest on the coast"></p></div><div><span>What we predicted</span><p><img src="img/havamana-predicted.png" width="416" height="636" alt="Predicted rainfall with a similar coastal pattern"></p></div>
+      <figcaption hidden role="group" aria-label="Choose a place on the maps"></figcaption></figure>
   </article>
 
   <article class="case pc flip" id="pcbuilder">
@@ -163,6 +164,7 @@
 <script src="intro.js" onerror="document.documentElement.classList.remove('intro')"></script>
 <script src="flow.js"></script>
 <script src="keyboard.js"></script>
+<script src="maps.js"></script>
 <script src="motion.js"></script>
 <script src="live.js"></script>
 </body>
