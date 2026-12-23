@@ -301,6 +301,15 @@ h1 { font-size: clamp(38px, 5vw, 72px); } h2 { font-size: clamp(33px, 4.4vw, 64p
 .maps button:hover { background: #2a143314; }
 .maps button[aria-pressed="true"] { background: #0c3833; border-color: #0c3833; color: #fff; }
 
+/* Easter eggs: breach mode (egg.js) and Overdrive (keyboard.js) */
+.breach { position: fixed; inset: 0; z-index: 100; }
+.breach canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.breach p { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: min(460px, calc(100% - 40px)); padding: 24px 28px; border: 2px solid var(--hit); border-radius: 12px; background: var(--raise); color: var(--ink); font-size: 18px; text-align: center; }
+.breach p.caught { border-color: #70e8c3; }
+.breach b { display: block; margin-bottom: 6px; font: 700 26px/1.25 var(--mono); letter-spacing: -.04em; color: #ff94ba; }
+.breach .caught b { color: #70e8c3; }
+.keys.over { box-shadow: -14px 0 44px -10px var(--z0), 14px 0 44px -10px var(--z3); }
+
 /* Opening animation */
 html.intro::before { content: ""; position: fixed; inset: 0; z-index: 99; background: var(--bg); animation: uncover 0s 5s forwards; }
 html.playing::before { display: none; }

@@ -39,7 +39,17 @@
     return mix(colors[i], colors[(i + 1) % 4], t - i);
   };
   const dark = [48, 34, 78];
-  let effect = 'Wave', waves = [], flash = [0, 0, 0, 0], heat = [0, 0, 0, 0], bolt = [0, 0, 0, 0], strike = 0, visible = false, frame = 0, last = 0, time = 0, used = -9, auto = 0;
+  let effect = 'Wave', waves = [], flash = [0, 0, 0, 0], heat = [0, 0, 0, 0], bolt = [0, 0, 0, 0], strike = 0, visible = false, frame = 0, last = 0, time = 0, used = -9, auto = 0, typed = '', over = 0;
+  const caption = board.querySelector(':scope > p'), hint = caption.textContent;
+  caption.setAttribute('aria-live', 'polite');
+
+  // Easter egg: typing "nyxcore" sets off a ten second light show.
+  const overdrive = seconds => {
+    over = seconds;
+    caption.style.minHeight = over > 0 ? caption.offsetHeight + 'px' : ''; // keep the page from jumping
+    box.classList.toggle('over', over > 0);
+    caption.textContent = over > 0 ? 'Overdrive unlocked. You typed its name.' : hint;
+  };
 
   const paint = () => {
     spots.forEach((spot, z) => {
@@ -59,6 +69,10 @@
         if (t >= 3 && t < 3.6) color = mix(color, [255, 255, 255], .7 * (1 - (t - 3) / .6));
       }
       if (effect === 'Lightning') color = mix([40, 36, 92], [214, 226, 255], bolt[z]);
+      if (over > 0) { // fast colours with a bright surge running end to end
+        const surge = Math.abs(((time * 3.2) % 8) - 4) - .5;
+        color = mix(cycle(time * 1.8 - spot * 1.2), [255, 255, 255], .75 * Math.exp(-((spot - surge) ** 2) * 1.6));
+      }
       box.style.setProperty('--z' + z, `rgb(${mix(color, [255, 255, 255], flash[z] * .55).map(Math.round).join(' ')})`);
     });
   };
@@ -75,12 +89,13 @@
     start();
   };
 
-  const busy = () => waves.length || flash.some(f => f > 0) || heat.some(h => h > 0) || bolt.some(b => b > 0);
+  const busy = () => over > 0 || waves.length || flash.some(f => f > 0) || heat.some(h => h > 0) || bolt.some(b => b > 0);
   const loop = now => {
     frame = 0;
     const dt = Math.min(.05, (now - last) / 1000);
     last = now;
     if (!calm.matches) time += dt;
+    if (over > 0 && (over -= dt) <= 0) overdrive(0);
     waves = waves.filter(w => (w.age += dt) < 1.25);
     flash = flash.map(f => Math.max(0, f - dt * 3));
     heat = heat.map(h => Math.max(0, h - dt * .14));
@@ -106,13 +121,18 @@
     frame = requestAnimationFrame(loop);
   };
 
-  const press = code => { used = performance.now() / 1000; last = Math.max(last, performance.now() - 16); hit(code); };
+  const spell = code => {
+    typed = (typed + (code.startsWith('Key') ? code[3] : ' ')).slice(-7);
+    if (typed === 'NYXCORE') { typed = ''; overdrive(10); }
+  };
+  const press = code => { used = performance.now() / 1000; last = Math.max(last, performance.now() - 16); hit(code); spell(code); };
   box.addEventListener('pointerdown', e => { if (e.pointerType !== 'touch' && e.target.dataset.code) press(e.target.dataset.code); });
   box.addEventListener('click', e => { if (e.pointerType === 'touch' && e.target.dataset.code) press(e.target.dataset.code); });
   addEventListener('keydown', e => { if (visible && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) press(e.code); });
   board.querySelectorAll('.effects button').forEach(button => button.addEventListener('click', () => {
     board.querySelectorAll('.effects button').forEach(b => b.setAttribute('aria-pressed', b === button));
     effect = button.textContent;
+    if (over > 0) overdrive(0);
     waves = []; flash.fill(0); heat.fill(0); bolt.fill(0); strike = .3; time = 0; auto = 0; used = -9;
     paint();
     start();
