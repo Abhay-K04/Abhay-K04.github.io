@@ -279,8 +279,8 @@ h1 { font-size: clamp(38px, 5vw, 72px); } h2 { font-size: clamp(33px, 4.4vw, 64p
 
 /* Nyxcore keyboard */
 .board { grid-column: 1 / -1; order: 9; min-width: 0; }
-.effects { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-.effects button { min-height: 44px; padding: 0 18px; border: 1px solid rgb(189 166 255 / .4); border-radius: 8px; background: none; color: var(--ink); font: 500 16px var(--mono); cursor: pointer; }
+.effects { display: flex; flex-wrap: wrap; gap: 12px; max-width: 860px; margin: 8px auto 24px; }
+.effects button { flex: 1 1 auto; min-height: 44px; padding: 0 16px; border: 1px solid rgb(189 166 255 / .4); border-radius: 8px; background: none; color: var(--ink); font: 500 16px var(--mono); cursor: pointer; }
 .effects button:hover { background: rgb(189 166 255 / .14); }
 .effects button[aria-pressed="true"] { background: var(--a); border-color: var(--a); color: #1b0a16; }
 .keys { display: grid; gap: clamp(2px, .5vw, 6px); max-width: 860px; margin: 0 auto; padding: clamp(6px, 1.2vw, 16px); border-radius: 14px; background: #120a22; user-select: none; -webkit-user-select: none; touch-action: manipulation; cursor: pointer; }
@@ -295,9 +295,9 @@ h1 { font-size: clamp(38px, 5vw, 72px); } h2 { font-size: clamp(33px, 4.4vw, 64p
 .maps canvas { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: multiply; }
 .maps.live img { visibility: hidden; }
 .maps > div { display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; }
-.maps figcaption { grid-column: 1 / -1; color: inherit; display: flex; flex-wrap: wrap; gap: 6px; }
+.maps figcaption { grid-column: 1 / -1; color: inherit; display: grid; grid-template-columns: repeat(auto-fit, minmax(max(88px, 20%), 1fr)); gap: 12px; margin-top: 8px; }
 .maps figcaption[hidden] { display: none; }
-.maps button { min-height: 40px; padding: 0 10px; border: 1px solid #2a143355; border-radius: 8px; background: none; color: inherit; font: 500 14px var(--mono); letter-spacing: -.03em; cursor: pointer; }
+.maps button { min-height: 44px; padding: 0 6px; border: 1px solid #2a143355; border-radius: 8px; background: none; color: inherit; font: 500 14px var(--mono); letter-spacing: -.03em; cursor: pointer; }
 .maps button:hover { background: #2a143314; }
 .maps button[aria-pressed="true"] { background: #0c3833; border-color: #0c3833; color: #fff; }
 

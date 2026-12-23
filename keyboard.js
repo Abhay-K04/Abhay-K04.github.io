@@ -39,7 +39,7 @@
     return mix(colors[i], colors[(i + 1) % 4], t - i);
   };
   const dark = [48, 34, 78];
-  let effect = 'Wave', waves = [], flash = [0, 0, 0, 0], heat = [0, 0, 0, 0], visible = false, frame = 0, last = 0, time = 0, used = -9, auto = 0;
+  let effect = 'Wave', waves = [], flash = [0, 0, 0, 0], heat = [0, 0, 0, 0], bolt = [0, 0, 0, 0], strike = 0, visible = false, frame = 0, last = 0, time = 0, used = -9, auto = 0;
 
   const paint = () => {
     spots.forEach((spot, z) => {
@@ -48,6 +48,17 @@
       if (effect === 'Pulse') color = mix(dark, colors[z], .2 + .8 * (.5 - .5 * Math.cos(time * 2.4)));
       if (effect === 'Ripple') color = mix(dark, colors[z], Math.min(1, waves.reduce((sum, w) => sum + Math.exp(-(((Math.abs(spot - w.from) - w.age * 4.5) * 1.7) ** 2)) * Math.max(0, 1 - w.age * .8), .1)));
       if (effect === 'Heat') color = heat[z] < .5 ? mix([70, 58, 190], [255, 193, 69], heat[z] * 2) : mix([255, 193, 69], [255, 60, 80], heat[z] * 2 - 1);
+      if (effect === 'Orbit') { // one bright light circling the zones, with a fading tail
+        const behind = ((time * 2.6 - z) % 4 + 4) % 4;
+        color = mix(dark, cycle(time * .35), Math.max(.08, behind < 3.4 ? 1 - behind / 2.2 : (behind - 3.4) / .6));
+      }
+      if (effect === 'Charge') { // fills left to right, flashes when full, then drains
+        const t = time % 5;
+        const level = t < 3 ? t / 3 * 4 - z : t < 3.6 ? 1 : 1 - (t - 3.6) / 1.4 * 4 + (3 - z);
+        color = mix(dark, mix([92, 232, 196], [255, 193, 69], z / 3), Math.min(1, Math.max(.08, level)));
+        if (t >= 3 && t < 3.6) color = mix(color, [255, 255, 255], .7 * (1 - (t - 3) / .6));
+      }
+      if (effect === 'Lightning') color = mix([40, 36, 92], [214, 226, 255], bolt[z]);
       box.style.setProperty('--z' + z, `rgb(${mix(color, [255, 255, 255], flash[z] * .55).map(Math.round).join(' ')})`);
     });
   };
@@ -59,11 +70,12 @@
     setTimeout(() => key.classList.remove('down'), 160);
     waves.push({ from: spots[zone], age: 0 });
     heat[zone] = Math.min(1, heat[zone] + .16);
-    if (effect === 'Wave' || effect === 'Pulse') flash[zone] = 1;
+    if (effect === 'Lightning') bolt[zone] = 1;
+    else if (effect !== 'Ripple' && effect !== 'Heat') flash[zone] = 1;
     start();
   };
 
-  const busy = () => waves.length || flash.some(f => f > 0) || heat.some(h => h > 0);
+  const busy = () => waves.length || flash.some(f => f > 0) || heat.some(h => h > 0) || bolt.some(b => b > 0);
   const loop = now => {
     frame = 0;
     const dt = Math.min(.05, (now - last) / 1000);
@@ -72,6 +84,14 @@
     waves = waves.filter(w => (w.age += dt) < 1.25);
     flash = flash.map(f => Math.max(0, f - dt * 3));
     heat = heat.map(h => Math.max(0, h - dt * .14));
+    bolt = bolt.map(b => Math.max(0, b - dt * 1.8));
+    // A strike hits one zone and spills into the next, at most about once a second.
+    if (effect === 'Lightning' && !calm.matches && (strike -= dt) < 0) {
+      strike = 1 + Math.random() * 1.4;
+      const z = Math.floor(Math.random() * 4);
+      bolt[z] = 1;
+      bolt[z ? z - 1 : 1] = Math.max(bolt[z ? z - 1 : 1], .45);
+    }
     // Ripple and Heat need typing, so the board types by itself until someone does.
     if (!calm.matches && (effect === 'Ripple' || effect === 'Heat') && now / 1000 - used > 3 && (auto -= dt) < 0) {
       auto = effect === 'Heat' ? .16 : .6;
@@ -93,7 +113,7 @@
   board.querySelectorAll('.effects button').forEach(button => button.addEventListener('click', () => {
     board.querySelectorAll('.effects button').forEach(b => b.setAttribute('aria-pressed', b === button));
     effect = button.textContent;
-    waves = []; flash.fill(0); heat.fill(0); auto = 0; used = -9;
+    waves = []; flash.fill(0); heat.fill(0); bolt.fill(0); strike = .3; time = 0; auto = 0; used = -9;
     paint();
     start();
   }));
