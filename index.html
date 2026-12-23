@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abhay K | Security and software</title>
+<meta name="description" content="Abhay K studies network attacks, builds Windows and web software, and is finishing a BCA Honours degree in Bengaluru.">
+<meta property="og:title" content="Abhay K | Security and software">
+<meta property="og:description" content="I chase what slips through.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://abhay-k04.github.io/">
+<meta property="og:image" content="https://abhay-k04.github.io/img/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hi, I’m Abhay. I chase what slips through.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#150b1c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>
+  document.documentElement.className = 'js';
+  // Play the opening animation once per visit, and not for links to a section or people who prefer less motion.
+  try {
+    if (location.search === '?intro' || (!location.hash && !sessionStorage.getItem('intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches))
+      document.documentElement.classList.add('intro');
+  } catch {}
+</script>
+</head>
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+<header class="top"><div class="wrap">
+  <a class="name" href="#home">Abhay K</a>
+  <nav aria-label="Main"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#badges">Badges</a><a href="#contact">Contact</a></nav>
+  <a class="btn" href="Abhay-K-Resume.pdf">Resume</a>
+</div></header>
+
+<main>
+<section class="hero" id="home"><div class="wrap">
+  <div class="intro">
+    <h1><span class="up"><span>Hi, I’m Abhay.</span></span> <span class="up"><span>I chase what</span></span> <span class="up"><span>slips through.</span></span></h1>
+    <div class="late"><p class="lead">Attacks that hide in ordinary traffic. Hardware that only listens to its own app. If something is getting past everyone, I want to know how.</p>
+    <p class="links"><a href="mailto:abhaykshaji@gmail.com">Email</a><a href="https://github.com/Abhay-K04">GitHub</a><a href="https://www.credly.com/users/abhay-k.f4038802">Credly</a><a href="https://www.linkedin.com/in/abhay-k04">LinkedIn</a></p></div>
+  </div>
+  <figure class="flow late">
+    <div class="stage">
+      <canvas id="flow" tabindex="-1" role="img" aria-label="Animation of network traffic passing through a detection model. Most traffic passes, attacks are flagged, and a few attacks get through."></canvas>
+      <p class="tip" id="tip"></p>
+      <div class="result" id="result" hidden><p role="status"></p><p>Attacks that blend in are what my research is about.</p><div><button class="btn fill" type="button">Play again</button><a class="btn" href="#research">See the research</a></div></div>
+    </div>
+    <figcaption><div class="legend"><span class="ok">Normal traffic</span><span class="hit">Attack caught</span><span class="miss">Attack that slipped through</span></div><div class="score"><span class="hit">Caught <b id="caught">0</b></span><span class="miss">Slipped <b id="slipped">0</b></span><span class="ok">False alarms <b id="wrong">0</b></span></div><button class="btn" type="button" id="play">Catch the attacks</button></figcaption>
+  </figure>
+</div></section>
+
+<section class="wrap focus" aria-label="What I work on"><ul data-a="rows"><li class="cyber" style="--i:0"><a href="#research"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5 54 13v17c0 14-9 24-22 29C19 54 10 44 10 30V13z"/><path class="scan-line" d="M12 32h40"/><path d="m23 31 7 7 12-13"/></svg><h3>Cybersecurity</h3><p>Finding the attacks that everyone else waves through.</p><span>See the research</span></a></li><li class="ai" style="--i:1"><a href="#havamana"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="thin" d="M11 18 32 10M11 18l21 22M11 18l21 14M11 46 32 10M11 46l21-14M11 46l21 8M32 10l21 22M32 32h21M32 54l21-22"/><g class="nodes"><circle cx="11" cy="18" r="5"/><circle cx="11" cy="46" r="5"/><circle cx="32" cy="10" r="5"/><circle cx="32" cy="32" r="5"/><circle cx="32" cy="54" r="5"/><circle cx="53" cy="32" r="5"/></g></svg><h3>AI</h3><p>Teaching machines to read traffic and forecast rain.</p><span>See HavaMana</span></a></li><li class="dev" style="--i:2"><a href="#nyxcore"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="9" width="54" height="46" rx="5"/><path d="m15 24 7 7-7 7"/><path class="cursor" d="M28 39h13"/></svg><h3>Development</h3><p>Building apps that talk to real hardware.</p><span>See Nyxcore</span></a></li></ul></section>
+
+<section class="wrap sec about" id="about">
+  <h2 class="sr">About</h2>
+  <p id="words">Show me a number that looks too good and I’ll go looking for what it hides. That habit has taken me inside network attacks, underneath my laptop’s keyboard and across the rain maps of Karnataka. I’m finishing my BCA Honours at CHRIST University, Bengaluru, and still pulling things apart.</p>
+</section>
+
+<section class="wrap sec" id="projects">
+  <h2 data-a="title"><span>Projects</span></h2>
+
+  <article class="case research" id="research">
+    <header class="line"><h3>Research paper: intrusion detection</h3><span class="tag">Cybersecurity</span><span class="tag">AI</span><span class="stack">Python, XGBoost, LightGBM</span><span class="date">2026</span></header>
+    <p class="paper"><cite>An Enhanced Feature Selection Technique for Machine Learning-Based IoT Intrusion Detection Systems</cite><span>Submitted 2026. Written by me, with help and review from two others.</span></p>
+    <div class="text">
+      <p class="what">98% accurate sounds safe. It isn’t.</p>
+      <p>Harmless traffic is so common that a model can ace the test and still wave attackers in. So I graded it one attack at a time, across two million network records.</p>
+      <ul class="pts"><li>Trimmed 206 signals to 30 and lost almost nothing</li><li>Training finished 2.5 times faster</li><li>Traced the weak spots to the data itself: 83% of Backdoor records have a twin with a different label</li></ul>
+      <p class="links"><a href="https://github.com/Abhay-K04/IDS-Code-Improvement-Analysis">Analysis notebook</a><a href="https://github.com/Abhay-K04/RMML-Research-Repository">Feature research</a></p>
+    </div>
+    <figure class="vis chart" data-a="bars"><ul class="bars"><li style="--i:0"><span>Generic</span><span class="rail"><i style="width:93%"></i></span><span data-count="0.93">0.93</span></li><li style="--i:1"><span>Shellcode</span><span class="rail"><i style="width:87%"></i></span><span data-count="0.87">0.87</span></li><li style="--i:2"><span>Reconnaissance</span><span class="rail"><i style="width:85%"></i></span><span data-count="0.85">0.85</span></li><li style="--i:3"><span>Exploits</span><span class="rail"><i style="width:84%"></i></span><span data-count="0.84">0.84</span></li><li style="--i:4"><span>Worms</span><span class="rail"><i style="width:77%"></i></span><span data-count="0.77">0.77</span></li><li style="--i:5"><span>Fuzzers</span><span class="rail"><i style="width:61%"></i></span><span data-count="0.61">0.61</span></li><li class="low" style="--i:6"><span>DoS</span><span class="rail"><i style="width:31%"></i></span><span data-count="0.31">0.31</span></li><li class="low" style="--i:7"><span>Backdoor</span><span class="rail"><i style="width:22%"></i></span><span data-count="0.22">0.22</span></li><li class="low" style="--i:8"><span>Analysis</span><span class="rail"><i style="width:19%"></i></span><span data-count="0.19">0.19</span></li></ul><figcaption>How well each attack is caught (F1 score, 1.00 is perfect)</figcaption></figure>
+  </article>
+
+  <article class="case nyx flip" id="nyxcore">
+    <header class="line"><h3>Nyxcore</h3><span class="tag">Development</span><span class="stack">Python, C#, .NET 8, WinUI 3</span><span class="date">2026</span></header>
+    <div class="text">
+      <p class="what">My keyboard, my rules.</p>
+      <p>The lights on an HP OMEN 16 normally answer to one heavy gaming app. Nyxcore speaks to them directly, so the keyboard can ripple, pulse and warm up as you type.</p>
+      <ul class="pts"><li>30 lighting effects, with a studio app to shape them</li><li>Quietly steps aside when a game goes full screen</li><li>Locked down: websites are refused and every launch gets a fresh key</li></ul>
+      <p class="links"><a href="https://github.com/Abhay-K04/Nyxcore">Source code</a></p>
+    </div>
+    <figure class="vis glow" data-a="power"><img src="img/nyxcore-studio.png" width="1938" height="1038" alt="Nyxcore app with a colour-lit keyboard preview, effects and profiles"></figure>
+    <div class="board" id="board">
+      <div class="effects" role="group" aria-label="Keyboard lighting effect"><button type="button" aria-pressed="true">Wave</button><button type="button" aria-pressed="false">Pulse</button><button type="button" aria-pressed="false">Ripple</button><button type="button" aria-pressed="false">Heat</button></div>
+      <div class="keys" aria-hidden="true"></div>
+      <p>Type or tap the keys. This is a small browser demo of the four light zones Nyxcore controls.</p>
+    </div>
+  </article>
+
+  <article class="case hava" id="havamana">
+    <header class="line"><h3>HavaMana</h3><span class="tag">AI</span><span class="tag">Development</span><span class="stack">TensorFlow, Flask, React</span><span class="date">2026</span></header>
+    <div class="text">
+      <p class="what">Tomorrow’s rain, drawn today.</p>
+      <p>Three of us built a digital twin of Karnataka’s climate. I taught it to look ahead.</p>
+      <ul class="pts"><li>Built the ConvLSTM model behind the forecasts</li><li>Wrote the API that delivers them</li><li>Made the pages where you compare, simulate and ask “what if?”</li></ul>
+      <p class="links"><a href="https://github.com/aaronparayil/havamana-digitaltwin">Source code</a></p>
+    </div>
+    <figure class="vis maps" data-a="scan"><div><span>What fell</span><img src="img/havamana-actual.png" width="416" height="636" alt="Observed rainfall across Karnataka, heaviest on the coast"></div><div class="scan"><span>What we predicted</span><p><img src="img/havamana-predicted.png" width="416" height="636" alt="Predicted rainfall with a similar coastal pattern"></p></div></figure>
+  </article>
+
+  <div class="fresh" id="fresh" hidden><h3>Fresh from GitHub</h3><ul></ul></div>
+</section>
+
+<section class="wrap sec" id="github">
+  <div class="split"><div><h2 data-a="title"><span>Built in the open</span></h2><p class="under">Most of what I make ends up on GitHub, rough edges included.</p><p class="links"><a href="https://github.com/Abhay-K04">See my GitHub</a></p></div>
+  <dl class="nums" data-a="count"><div><dd data-live="contributions" data-count="117">117</dd><dt>contributions in the past year</dt></div><div><dd data-live="repos" data-count="14">14</dd><dt>public repositories</dt></div><div><dd data-live="python" data-count="9">9</dd><dt>of them mostly Python or notebooks</dt></div></dl></div>
+  <figure class="heat" data-a="heat"><div class="cells" role="img" aria-label="GitHub activity from August to December 2026, busiest in November and December"><i data-l="0" style="--i:0"></i><i data-l="0" style="--i:1"></i><i data-l="0" style="--i:2"></i><i data-l="0" style="--i:3"></i><i data-l="0" style="--i:4"></i><i data-l="0" style="--i:5"></i><i data-l="0" style="--i:6"></i><i data-l="0" style="--i:1"></i><i data-l="0" style="--i:2"></i><i data-l="0" style="--i:3"></i><i data-l="0" style="--i:4"></i><i data-l="0" style="--i:5"></i><i data-l="0" style="--i:6"></i><i data-l="0" style="--i:7"></i><i data-l="0" style="--i:2"></i><i data-l="0" style="--i:3"></i><i data-l="0" style="--i:4"></i><i data-l="0" style="--i:5"></i><i data-l="0" style="--i:6"></i><i data-l="0" style="--i:7"></i><i data-l="0" style="--i:8"></i><i data-l="0" style="--i:3"></i><i data-l="0" style="--i:4"></i><i data-l="1" style="--i:5"></i><i data-l="0" style="--i:6"></i><i data-l="0" style="--i:7"></i><i data-l="0" style="--i:8"></i><i data-l="1" style="--i:9"></i><i data-l="0" style="--i:4"></i><i data-l="0" style="--i:5"></i><i data-l="0" style="--i:6"></i><i data-l="0" style="--i:7"></i><i data-l="2" style="--i:8"></i><i data-l="0" style="--i:9"></i><i data-l="0" style="--i:10"></i><i data-l="0" style="--i:5"></i><i data-l="0" style="--i:6"></i><i data-l="2" style="--i:7"></i><i data-l="0" style="--i:8"></i><i data-l="0" style="--i:9"></i><i data-l="0" style="--i:10"></i><i data-l="0" style="--i:11"></i><i data-l="0" style="--i:6"></i><i data-l="0" style="--i:7"></i><i data-l="0" style="--i:8"></i><i data-l="0" style="--i:9"></i><i data-l="0" style="--i:10"></i><i data-l="0" style="--i:11"></i><i data-l="0" style="--i:12"></i><i data-l="0" style="--i:7"></i><i data-l="0" style="--i:8"></i><i data-l="0" style="--i:9"></i><i data-l="0" style="--i:10"></i><i data-l="0" style="--i:11"></i><i data-l="0" style="--i:12"></i><i data-l="0" style="--i:13"></i><i data-l="0" style="--i:8"></i><i data-l="0" style="--i:9"></i><i data-l="0" style="--i:10"></i><i data-l="0" style="--i:11"></i><i data-l="0" style="--i:12"></i><i data-l="0" style="--i:13"></i><i data-l="0" style="--i:14"></i><i data-l="0" style="--i:9"></i><i data-l="0" style="--i:10"></i><i data-l="0" style="--i:11"></i><i data-l="0" style="--i:12"></i><i data-l="0" style="--i:13"></i><i data-l="0" style="--i:14"></i><i data-l="0" style="--i:15"></i><i data-l="0" style="--i:10"></i><i data-l="0" style="--i:11"></i><i data-l="0" style="--i:12"></i><i data-l="0" style="--i:13"></i><i data-l="0" style="--i:14"></i><i data-l="0" style="--i:15"></i><i data-l="0" style="--i:16"></i><i data-l="0" style="--i:11"></i><i data-l="0" style="--i:12"></i><i data-l="0" style="--i:13"></i><i data-l="0" style="--i:14"></i><i data-l="0" style="--i:15"></i><i data-l="0" style="--i:16"></i><i data-l="2" style="--i:17"></i><i data-l="0" style="--i:12"></i><i data-l="0" style="--i:13"></i><i data-l="0" style="--i:14"></i><i data-l="2" style="--i:15"></i><i data-l="1" style="--i:16"></i><i data-l="1" style="--i:17"></i><i data-l="1" style="--i:18"></i><i data-l="0" style="--i:13"></i><i data-l="3" style="--i:14"></i><i data-l="1" style="--i:15"></i><i data-l="3" style="--i:16"></i><i data-l="0" style="--i:17"></i><i data-l="0" style="--i:18"></i><i data-l="0" style="--i:19"></i><i data-l="0" style="--i:14"></i><i data-l="0" style="--i:15"></i><i data-l="0" style="--i:16"></i><i data-l="0" style="--i:17"></i><i data-l="1" style="--i:18"></i><i data-l="3" style="--i:19"></i><i data-l="2" style="--i:20"></i><i data-l="0" style="--i:15"></i><i data-l="0" style="--i:16"></i><i data-l="0" style="--i:17"></i><i data-l="2" style="--i:18"></i><i data-l="0" style="--i:19"></i><i data-l="0" style="--i:20"></i><i data-l="0" style="--i:21"></i><i data-l="0" style="--i:16"></i><i data-l="0" style="--i:17"></i><i data-l="0" style="--i:18"></i><i data-l="0" style="--i:19"></i><i data-l="0" style="--i:20"></i><i data-l="0" style="--i:21"></i><i data-l="0" style="--i:22"></i><i data-l="0" style="--i:17"></i><i data-l="0" style="--i:18"></i><i data-l="0" style="--i:19"></i><i data-l="0" style="--i:20"></i><i data-l="0" style="--i:21"></i><i data-l="0" style="--i:22"></i><i data-l="0" style="--i:23"></i><i data-l="0" style="--i:18"></i><i data-l="4" style="--i:19"></i><i data-l="4" style="--i:20"></i><i data-l="0" style="--i:21"></i><i data-l="0" style="--i:22"></i><i data-l="0" style="--i:23"></i><i data-l="4" style="--i:24"></i><i data-l="0" style="--i:19"></i><i data-l="1" style="--i:20"></i><i data-l="0" style="--i:21"></i><i data-l="0" style="--i:22"></i></div><figcaption>GitHub activity, August to December 2026. Counted on 23 December 2026.</figcaption></figure>
+</section>
+
+<section class="wrap sec" id="experience">
+  <h2 data-a="title"><span>Internship experience</span></h2>
+  <ol class="jobs" data-a="line">
+    <li><header class="line"><h3>IntuiSmart Solutions, Kerala</h3><span class="stack">Application Developer</span><span class="date">Oct 2025 – Mar 2026</span></header><p>Hospital software has to stay out of the way. I built React screens for a hospital management system, helped tighten its security and API connections, and handled frontend work for clients at home and abroad.</p></li>
+    <li><header class="line"><h3>Green Valliey Industries, Assam</h3><span class="stack">SAP Analyst</span><span class="date">May – Jun 2024</span></header><p>My first look inside a company’s nervous system. I combed through its SAP setup for faults and pointed out what could run better.</p></li>
+  </ol>
+</section>
+
+<section class="wrap sec" id="skills">
+  <h2 data-a="title"><span>Skills</span></h2>
+  <dl class="skills" data-a="decode">
+    <div><dt>Security</dt><dd><span>Intrusion detection</span><span>Network security</span><span>Vulnerability management</span><span>Incident response</span><span>Cloud security</span></dd></div>
+    <div><dt>Technical</dt><dd><span>Python</span><span>SQL</span><span>JavaScript</span><span>React</span><span>Git</span><span>PowerShell</span></dd></div>
+    <div><dt>Domain</dt><dd><span>Cybersecurity</span><span>Machine learning</span><span>Application development</span></dd></div>
+    <div><dt>Languages</dt><dd><span>English (C1)</span><span>Hindi</span><span>Assamese</span><span>Malayalam</span></dd></div>
+  </dl>
+</section>
+
+<section class="wrap sec" id="badges">
+  <div class="split"><div><h2 data-a="title"><span>Certifications and badges</span></h2><p class="under">Curiosity, with receipts. Click any badge to verify it.</p></div>
+  <dl class="nums" data-a="count"><div><dd data-live="badges" data-count="24">24</dd><dt>Credly badges</dt></div><div><dd data-live="security" data-count="8">8</dd><dt>in cybersecurity</dt></div><div><dd data-live="recent" data-count="11">11</dd><dt>earned since September 2026</dt></div></dl></div>
+  <ul class="badges" data-a="flip"><li style="--i:0"><a href="https://www.credly.com/badges/48653754-ae68-4a25-a89e-4c22a4e031b6"><img src="https://images.credly.com/size/220x220/images/0bf0f2da-a699-4c82-82e2-56dcf1f2e1c7/image.png" width="110" height="110" loading="lazy" alt=""><span>Google Cybersecurity Professional Certificate</span></a></li><li style="--i:1"><a href="https://www.credly.com/badges/f186f495-1792-402d-816d-0fe4620eb6b5"><img src="https://images.credly.com/size/220x220/images/7ff0d7c3-7a73-4eb2-b364-19c20a94eb47/image.png" width="110" height="110" loading="lazy" alt=""><span>Incident Response and Systems Forensics</span></a></li><li style="--i:2"><a href="https://www.credly.com/badges/9f52add2-e413-42b3-b600-71ab02b50695"><img src="https://images.credly.com/size/220x220/images/571003e2-ef76-460e-be64-60029c3c7cbc/image.png" width="110" height="110" loading="lazy" alt=""><span>Security Operations and Management</span></a></li><li style="--i:3"><a href="https://www.credly.com/badges/69880596-b405-4e12-9a90-1b281139eee8"><img src="https://images.credly.com/size/220x220/images/8ea090d1-d6da-43f3-8ce2-940ab5345f22/image.png" width="110" height="110" loading="lazy" alt=""><span>Cloud Security</span></a></li><li style="--i:4"><a href="https://www.credly.com/badges/a20ca049-36ac-4da6-9845-ea0f77034866"><img src="https://images.credly.com/size/220x220/images/82e061d5-ce91-403d-8078-f213fd03ac62/image.png" width="110" height="110" loading="lazy" alt=""><span>System and Network Security</span></a></li><li style="--i:5"><a href="https://www.credly.com/badges/6166500d-b97a-44af-a4d3-fc643094c1e8"><img src="https://images.credly.com/size/220x220/images/2fdda845-70ac-493d-9f37-533773d63be0/image.png" width="110" height="110" loading="lazy" alt=""><span>Vulnerability Management</span></a></li><li style="--i:6"><a href="https://www.credly.com/badges/24890d34-176a-4eb5-9752-eb229c547ba5"><img src="https://images.credly.com/size/220x220/images/5d324f5d-18fa-43ee-8321-be88763c9e14/image.png" width="110" height="110" loading="lazy" alt=""><span>Governance, Risk, Compliance, and Data Privacy</span></a></li><li style="--i:7"><a href="https://www.credly.com/badges/2a11fc25-7233-4d41-ad27-5be64eee25ad"><img src="https://images.credly.com/size/220x220/images/e3541a0c-dd4a-4820-8052-5001006efc85/blob" width="110" height="110" loading="lazy" alt=""><span>AWS Academy Graduate - Cloud Foundations</span></a></li></ul>
+  <p class="all"><a class="btn fill" href="https://www.credly.com/users/abhay-k.f4038802">See all badges on Credly</a></p>
+  <ul class="certs" data-a="rows"><li style="--i:0"><b>Ethical Hacking</b><span class="stack">L&amp;T EduTech</span><span class="date">May 2024</span></li><li style="--i:1"><b>TechA Machine Learning with Python</b><span class="stack">Infosys Springboard</span><span class="date">May 2025</span></li><li style="--i:2"><b>Mastering Kotlin for Android</b><span class="stack">Infosys Springboard</span><span class="date">Sep 2024</span></li><li style="--i:3"><b>Organizational Behaviour</b><span class="stack">NPTEL</span><span class="date">Oct 2024</span></li></ul>
+</section>
+
+<section class="wrap sec pair" id="education">
+  <div><h2 data-a="title"><span>Beyond the code</span></h2><ul class="certs" data-a="rows"><li style="--i:0"><b>UNSC debate, FLUX National IT Fest</b><span class="stack">Honourable Mention</span><span class="date">Feb 2025</span></li><li style="--i:1"><b>Vizerion, CHRIST University</b><span class="stack">Ran events, joined competitions</span><span class="date">Aug 2023 – Mar 2024</span></li></ul></div>
+  <div><h2 data-a="title"><span>Education</span></h2><ul class="certs" data-a="rows"><li style="--i:1"><b>CHRIST University, Bengaluru</b><span class="stack">BCA Honours</span><span class="date">Jul 2023 – May 2027</span></li><li style="--i:2"><b>Don Bosco School, Guwahati</b><span class="stack">CBSE, Class XII</span><span class="date">2010 – 2023</span></li></ul></div>
+</section>
+</main>
+
+<footer class="contact" id="contact"><div class="wrap" data-a="send">
+  <h2>Spotted something strange? Tell me about it.</h2>
+  <div class="wire" aria-hidden="true"><i></i></div>
+  <p class="reach"><a class="mail" href="mailto:abhaykshaji@gmail.com">abhaykshaji@gmail.com</a></p>
+  <p class="links"><a href="https://www.linkedin.com/in/abhay-k04">LinkedIn</a><a href="https://github.com/Abhay-K04">GitHub</a><a href="https://www.credly.com/users/abhay-k.f4038802">Credly</a><a href="Abhay-K-Resume.pdf">Resume</a></p>
+</div></footer>
+<script src="intro.js" onerror="document.documentElement.classList.remove('intro')"></script>
+<script src="flow.js"></script>
+<script src="keyboard.js"></script>
+<script src="motion.js"></script>
+<script src="live.js"></script>
+</body>
+</html>
